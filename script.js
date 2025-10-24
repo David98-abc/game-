@@ -16,23 +16,37 @@ let selectedCell = null; // 儲存選中的第一個方塊
 // --- 遊戲初始化與核心邏輯 ---
 
 function initializeBoard() {
-    board = Array(boardSize).fill(0).map(() => Array(boardSize).fill(0));
-    for (let r = 0; r < boardSize; r++) {
-        for (let c = 0; c < boardSize; c++) {
-            board[r][c] = getRandomItem();
-        }
-    }
-    // 確保初始時沒有即時消除
-    while (checkMatches().length > 0) {
-        fillBoard();
-    }
-    renderBoard();
-    score = 0;
-    scoreDisplay.textContent = score;
-    time = 60;
-    timeDisplay.textContent = time;
-    startButton.disabled = false;
-    startButton.textContent = '開始遊戲';
+    board = Array(boardSize).fill(0).map(() => Array(boardSize).fill(0));
+    let isMatch;
+    
+    for (let r = 0; r < boardSize; r++) {
+        for (let c = 0; c < boardSize; c++) {
+            // 確保每個新生成的方塊在水平和垂直方向上不會立即形成 3 個或更多連線
+            let newItem;
+            do {
+                isMatch = false;
+                newItem = getRandomItem();
+                board[r][c] = newItem; // 暫時設置
+                
+                // 檢查水平方向是否有匹配
+                if (c >= 2 && board[r][c - 1] === newItem && board[r][c - 2] === newItem) {
+                    isMatch = true;
+                }
+                // 檢查垂直方向是否有匹配
+                if (r >= 2 && board[r - 1][c] === newItem && board[r - 2][c] === newItem) {
+                    isMatch = true;
+                }
+            } while (isMatch);
+        }
+    }
+
+    renderBoard();
+    score = 0;
+    scoreDisplay.textContent = score;
+    time = 60;
+    timeDisplay.textContent = time;
+    startButton.disabled = false;
+    startButton.textContent = '開始遊戲';
 }
 
 function getRandomItem() {
