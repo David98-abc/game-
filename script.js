@@ -254,9 +254,9 @@ function displayLeaderboard() {
         return;
     }
     leaderboard.forEach((entry, index) => {
-        // 修正這裡的語法
-        li.innerHTML = `<span>No.${index + 1} ${entry.name}</span> <span>${entry.score} 分</span>`; 
-        leaderboardList.appendChild(li);
+        const li = document.createElement('li'); 
+        li.innerHTML = `<span>No.${index + 1} ${entry.name}</span> <span>${entry.score} 分</span>`;
+        leaderboardList.appendChild(li);
     });
 }
 
